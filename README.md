@@ -2,6 +2,31 @@
 
 Nidi installs through Homebrew. It needs macOS 14 (Sonoma) or later, on Apple Silicon or Intel.
 
+## Screenshots
+
+The images follow your GitHub theme, light or dark. The services shown are not signed in.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="screenshots/main-dark.png">
+  <img src="screenshots/main-light.png" alt="Nidi on macOS: main window with the service sidebar" width="800">
+</picture>
+
+Services in one window, each with its own login.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="screenshots/workspaces-dark.png">
+  <img src="screenshots/workspaces-light.png" alt="Nidi on macOS: workspace list open beside the sidebar" width="800">
+</picture>
+
+Workspaces group services. Switch from the sidebar or with a shortcut.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="screenshots/settings-dark.png">
+  <img src="screenshots/settings-light.png" alt="Nidi on macOS: Services tab in Settings" width="800">
+</picture>
+
+Settings lists every service with its workspace and whether it stays live or sleeps.
+
 ## Before you start
 
 You need Homebrew. If `brew --version` in Terminal says "command not found", install it from [brew.sh](https://brew.sh) first.
