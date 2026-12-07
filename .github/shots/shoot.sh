@@ -26,7 +26,7 @@ click() { # x y relative to the window; negative = from right/bottom
   /tmp/click $((x + cx)) $((y + cy))
 }
 
-for theme in light dark; do
+for theme in warmup light dark; do
   if [ $theme = dark ]; then defaults write -g AppleInterfaceStyle Dark; else defaults delete -g AppleInterfaceStyle 2>/dev/null; fi
   osascript -e "tell application \"System Events\" to tell appearance preferences to set dark mode to $([ $theme = dark ] && echo true || echo false)" 2>&1 || true
   open -a Nidi; sleep 25
@@ -36,14 +36,15 @@ for theme in light dark; do
   key() { osascript -e "tell application \"System Events\" to keystroke \"$1\" using command down" 2>&1 || true; }
   read -r id x y w h < <(/tmp/win); cx=$((w / 2))
   shot start-$theme
-  key 9; sleep 25; shot main-gemini-$theme
+  if [ $theme != warmup ]; then
   key 6; sleep 25; shot main-chatgpt-$theme
-  key d; sleep 3; shot drawer-$theme; osascript -e 'tell application "System Events" to key code 53'; sleep 2
-  key 9; sleep 3
+  key 9; sleep 25; shot main-gemini-$theme
+  key d; sleep 3; shot drawer-$theme; key d; sleep 2
   key ,; sleep 4; shot settings-$theme
-  click $((cx - 225)) 53; sleep 3; shot settings-services-$theme
-  click $((cx - 135)) 53; sleep 3; shot settings-workspaces-$theme
+  click 414 108; sleep 3; shot settings-services-$theme
+  click 506 108; sleep 3; shot settings-workspaces-$theme
   osascript -e 'tell application "System Events" to key code 53'; sleep 2
+  fi
   osascript -e 'quit app "Nidi"'; sleep 8; pkill -x Nidi || true; sleep 2
 done
 ls -la "$OUT"
