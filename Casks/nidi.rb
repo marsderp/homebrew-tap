@@ -1,6 +1,6 @@
 cask "nidi" do
-  version "0.23.1"
-  sha256 "52eb6597224e255e29dfaea1da81ab4a271c380c446cdcd683b87da06ffd4ed8"
+  version "0.23.2"
+  sha256 "031b8599b690f8d9f2bcc765fad35f4f6ef2a778b2789f3f98637f2b428e5134"
 
   url "https://nidi.marsdoo.com/v#{version}/Nidi_#{version}_universal.app.tar.gz"
   name "Nidi"
